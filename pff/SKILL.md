@@ -54,7 +54,7 @@ description: Use only when the user's message explicitly contains the "pff" keyw
 6. 只納入 author 為 `theon` 的 commit 所涉及的內容；其他 author 的 commit、尚未提交或未追蹤的檔案，因無法由 Git 歷史確認歸屬，一律不納入。
 7. 從納入 commit 的內容與 Git 歷史回推並擷取可支撐 PFF 敘述的貢獻素材：完成事項、技術決策、問題分析、協作紀錄、風險處理、品質改善、測試或驗證結果、可量化影響。
 8. 將資訊統整到 `{UserProfile}/.claude/pff`（目前執行者的 home 目錄下 `.claude/pff`），輸出為獨立 Markdown 檔案；路徑必須動態解析目前使用者，不可硬編碼特定帳號名稱。輸出檔名使用專案根目錄名稱 `<專案根目錄>.md`，例如 Windows 使用 `$env:USERPROFILE\.claude\pff\<專案根目錄>.md`，macOS/Linux 使用 `$HOME/.claude/pff/<專案根目錄>.md`。
-9. 若專案根目錄名稱包含檔名不合法字元，先轉成安全檔名再輸出；若目標目錄不存在，先建立目錄；若同專案檔案已存在，更新內容而不是分散產出多個重複檔案。
+9. 若專案根目錄名稱包含檔名不合法字元，先轉成安全檔名再輸出；若目標目錄不存在，先建立目錄；若同專案檔案已存在，不覆蓋既有內容，而是在檔案末尾新增本次內容，並以執行日期（`yyyymmdd`）作為該段的標示。
 10. 不要把缺少來源支撐的內容寫成既成事實；可推論內容需標示為推論或待確認。
 11. Git author、可追溯來源與專案貢獻素材是撰寫 PFF 的內部整理依據；除非使用者另外要求，最終輸出不要改成素材清單。
 
