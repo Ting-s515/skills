@@ -49,7 +49,7 @@ description: Use only when the user's message explicitly contains the "pff" keyw
 1. 只在使用者訊息明確包含 `pff` 時使用此技能。
 2. 從目前工作區判斷專案根目錄，搜尋該專案 Git 歷史中 commit author 為 `theon` 的所有 commit，不限制目錄；`docs` 內的文件為優先材料。
 3. 搜尋的目的，是統整 `Theon` 對此專案做過哪些事情，作為撰寫 PFF 的材料；不要把文件或 commit 摘要本身當成最終目的。
-4. 資料來源為該專案內 Git commit author 為 `theon`（不區分大小寫）的 commit 及其變更檔案，範圍不限於 `docs`。優先讀取 `docs` 內與需求、規格、提案、任務、回顧、決策紀錄、測試策略、bug fix、review 結果相關的內容，並參考 commit message 與 diff 補充程式碼面的貢獻。
+4. 資料來源為該專案內 Git commit author 為 `theon`（不區分大小寫）的 commit 及其變更檔案，範圍不限於 `docs`。優先讀取 `docs` 內與需求、規格、提案、任務、回顧、決策紀錄、測試策略、bug fix、review 結果相關的內容，程式碼實作面（commit message 與 diff）僅作為輔助材料，用來補充 docs 未涵蓋的貢獻，不作為主要敘述依據。
 5. author 判斷以 Git commit author name（`%an`）為準，不是文件內容、Markdown frontmatter 或 metadata 內的 `author` 欄位；比對時不區分大小寫，`Theon`、`theon`、`THEON` 視為相同。可用 `git log -i --author="theon" --name-only --format="%an|%h|%s"` 列出 commit 與檔案，再逐檔以 `git log --follow --format="%an|%h|%s" -- <file>` 確認。
 6. 只納入 author 為 `theon` 的 commit 所涉及的內容；其他 author 的 commit、尚未提交或未追蹤的檔案，因無法由 Git 歷史確認歸屬，一律不納入。
 7. 從納入 commit 的內容與 Git 歷史回推並擷取可支撐 PFF 敘述的貢獻素材：完成事項、技術決策、問題分析、協作紀錄、風險處理、品質改善、測試或驗證結果、可量化影響。
