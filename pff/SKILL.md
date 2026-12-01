@@ -1,6 +1,6 @@
 ---
 name: pff
-description: Use only when the user's message explicitly contains the "pff" keyword. Scan the current project's docs directory and keep only files whose Git commit author name is "Theon" (case-insensitive). Consolidate those contribution materials into a standalone Markdown file under {UserProfile}/.claude/pff. Convert the collected evidence into performance review materials and draft narratives aligned with PFF evaluation criteria. Highlight measurable impact, professional growth, ownership, teamwork, and problem-solving contributions.
+description: Use only when the user's message explicitly contains the "pff" keyword. Scan the current project's Git history for commits whose author name is "theon" (case-insensitive) and collect the related changes and docs. Consolidate those contribution materials into a standalone Markdown file under {UserProfile}/.claude/pff. Convert the collected evidence into performance review materials and draft narratives aligned with PFF evaluation criteria. Highlight measurable impact, professional growth, ownership, teamwork, and problem-solving contributions.
 ---
 
 # PFF 評分表
@@ -47,12 +47,12 @@ description: Use only when the user's message explicitly contains the "pff" keyw
 ## 使用流程
 
 1. 只在使用者訊息明確包含 `pff` 時使用此技能。
-2. 從目前工作區判斷專案根目錄，掃描該專案底下的 `docs` 目錄。
-3. 掃描 `docs` 的目的，是統整 `Theon` 對此專案做過哪些事情，作為撰寫 PFF 的材料；不要把文件摘要本身當成最終目的。
-4. 資料來源僅限該專案 `docs` 底下、Git commit author 為 `Theon` 的 Markdown 與純文字文件。優先讀取與需求、規格、提案、任務、回顧、決策紀錄、測試策略、bug fix、review 結果相關的內容。
-5. author 判斷以 Git commit author name（`%an`）為準，不是文件內容、Markdown frontmatter 或 metadata 內的 `author` 欄位；比對時不區分大小寫，`Theon`、`theon`、`THEON` 視為相同。可用 `git log -i --author="Theon" --name-only --format="" -- docs` 列出 Theon 提交過的檔案，或以 `git log --follow --format="%an|%h|%s" -- <file>` 逐檔確認後以不區分大小寫方式比對。
-6. 只要檔案曾有 author 為 `Theon` 的 commit 即納入；其他 author 的檔案、尚未提交或未追蹤的檔案，因無法由 Git 歷史確認歸屬，一律不納入。
-7. 從納入檔案的內容與 Git 歷史回推並擷取可支撐 PFF 敘述的貢獻素材：完成事項、技術決策、問題分析、協作紀錄、風險處理、品質改善、測試或驗證結果、可量化影響。
+2. 從目前工作區判斷專案根目錄，搜尋該專案 Git 歷史中 commit author 為 `theon` 的所有 commit，不限制目錄；`docs` 內的文件為優先材料。
+3. 搜尋的目的，是統整 `Theon` 對此專案做過哪些事情，作為撰寫 PFF 的材料；不要把文件或 commit 摘要本身當成最終目的。
+4. 資料來源為該專案內 Git commit author 為 `theon`（不區分大小寫）的 commit 及其變更檔案，範圍不限於 `docs`。優先讀取 `docs` 內與需求、規格、提案、任務、回顧、決策紀錄、測試策略、bug fix、review 結果相關的內容，並參考 commit message 與 diff 補充程式碼面的貢獻。
+5. author 判斷以 Git commit author name（`%an`）為準，不是文件內容、Markdown frontmatter 或 metadata 內的 `author` 欄位；比對時不區分大小寫，`Theon`、`theon`、`THEON` 視為相同。可用 `git log -i --author="theon" --name-only --format="%an|%h|%s"` 列出 commit 與檔案，再逐檔以 `git log --follow --format="%an|%h|%s" -- <file>` 確認。
+6. 只納入 author 為 `theon` 的 commit 所涉及的內容；其他 author 的 commit、尚未提交或未追蹤的檔案，因無法由 Git 歷史確認歸屬，一律不納入。
+7. 從納入 commit 的內容與 Git 歷史回推並擷取可支撐 PFF 敘述的貢獻素材：完成事項、技術決策、問題分析、協作紀錄、風險處理、品質改善、測試或驗證結果、可量化影響。
 8. 將資訊統整到 `{UserProfile}/.claude/pff`（目前執行者的 home 目錄下 `.claude/pff`），輸出為獨立 Markdown 檔案；路徑必須動態解析目前使用者，不可硬編碼特定帳號名稱。輸出檔名固定為執行當天日期 `<yyyymmdd>.md`，例如 Windows 使用 `$env:USERPROFILE\.claude\pff\<yyyymmdd>.md`，macOS/Linux 使用 `$HOME/.claude/pff/<yyyymmdd>.md`。
 9. 若目標目錄不存在，先建立目錄；若當天同檔名已存在，更新內容而不是分散產出多個重複檔案。
 10. 不要把缺少來源支撐的內容寫成既成事實；可推論內容需標示為推論或待確認。
