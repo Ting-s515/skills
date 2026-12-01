@@ -3,14 +3,6 @@ name: pff
 description: Use only when the user's message explicitly contains the "pff" keyword. Scan the current project's Git history for commits whose author name is "theon" (case-insensitive) and collect the related changes and docs. Consolidate those contribution materials into a standalone Markdown file under {UserProfile}/.claude/pff. Convert the collected evidence into performance review materials and draft narratives aligned with PFF evaluation criteria. Highlight measurable impact, professional growth, ownership, teamwork, and problem-solving contributions.
 ---
 
-## 用途與讀者
-
-PFF 是公司類似 OKR 風格的評分表，用來衡量員工表現。依七個標題撰寫完成後，內容會上交給主管與 PM 查看，作為績效評量的依據。因此撰寫時：
-
-- 以第三方可查證的事實為主，優先使用可量化的成果與具體事例。
-- 語氣專業、客觀，避免誇大或無法佐證的描述。
-- 內容需讓不熟悉細節的主管與 PM 也能讀懂成果與影響。
-
 # PFF 評分表
 
 ## 專業可信度 Profession
