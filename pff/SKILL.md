@@ -55,7 +55,7 @@ description: Use only when the user's message explicitly contains the "pff" keyw
 7. 從納入 commit 的內容與 Git 歷史回推並擷取可支撐 PFF 敘述的貢獻素材：完成事項、技術決策、問題分析、協作紀錄、風險處理、品質改善、測試或驗證結果、可量化影響。
 8. 將資訊統整到 `{UserProfile}/.claude/pff`（目前執行者的 home 目錄下 `.claude/pff`），輸出為獨立 Markdown 檔案；路徑必須動態解析目前使用者，不可硬編碼特定帳號名稱。輸出檔名使用專案根目錄名稱 `<專案根目錄>.md`，例如 Windows 使用 `$env:USERPROFILE\.claude\pff\<專案根目錄>.md`，macOS/Linux 使用 `$HOME/.claude/pff/<專案根目錄>.md`。
 9. 若專案根目錄名稱包含檔名不合法字元，先轉成安全檔名再輸出；若目標目錄不存在，先建立目錄；永遠只維護同一個檔案，不產生重複檔案。若同專案檔案已存在，必須先讀取既有內容，只找出尚未被涵蓋的新增素材（例如較新的 commit 或新增文件），並將其補寫到對應評分區塊的段落之後；既有內容保持不變，也不重複撰寫已涵蓋的素材。若沒有新增素材，不修改檔案並告知使用者。
-10. 不要把缺少來源支撐的內容寫成既成事實；可推論內容需標示為推論或待確認。
+10. 依該專案 commit author 材料產出內容即可；使用者會在正式提交前自行修改，不需標示待確認或缺口。
 11. Git author、可追溯來源與專案貢獻素材是撰寫 PFF 的內部整理依據；除非使用者另外要求，最終輸出不要改成素材清單。
 
 ## 輸出格式
@@ -80,4 +80,4 @@ description: Use only when the user's message explicitly contains the "pff" keyw
 ## 對專案工作氣氛的影響 Morale Influence
 ```
 
-若某一區塊缺少足夠材料，仍保留該區塊標題，內容以保守敘述呈現，並在段落中標示待確認事項，不要編造未被文件、Git 歷史支撐的成果。
+若某一區塊缺少足夠材料，仍保留該區塊標題，依現有材料撰寫。
