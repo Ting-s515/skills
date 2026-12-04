@@ -39,6 +39,12 @@ description: Use only when the user's message explicitly contains the "pff" keyw
 能夠簡潔、有系統、一致性的說明己見
 能夠以讓人容易了解的方式，清楚解釋複雜的觀念和想法
 
+## 領導能力 Leadership (目前跳過 不理會)
+
+能夠將手上的工作予以適度的切分並分派授權給合適的人選
+能夠聆聽團隊成員的看法與難處並以適當的方式給予團隊成員意見或協助
+能夠掌握並確保團隊成員之工作進度
+
 ## 對專案工作氣氛的影響 Morale Influence
 
 能夠以積極的態度面對工作難題與挑戰
@@ -60,7 +66,7 @@ description: Use only when the user's message explicitly contains the "pff" keyw
 
 ## 輸出格式
 
-最終輸出的 Markdown 必須符合 `# PFF 評分表` 格式，並只使用以下七個評分區塊作為主體。每個區塊撰寫約 400 到 500 個中文字，使用完整段落，不要條列素材、來源狀態或 Git 指令輸出。敘述視角為使用者本人自己撰寫 PFF，以第一人稱視角描述所做的事，不要用第三人稱或旁觀者口吻；通常直接省略主詞，必要時可用「我」，不要使用「本人」或「Theon」。
+最終輸出的 Markdown 必須符合 `# PFF 評分表` 格式，並依以下順序使用評分區塊作為主體；「領導能力 Leadership」目前職位不需填寫，保留標題與註記但不撰寫內容、不納入素材，其餘七個區塊每個撰寫約 400 到 500 個中文字，使用完整段落，不要條列素材、來源狀態或 Git 指令輸出。敘述視角為使用者本人自己撰寫 PFF，以第一人稱視角描述所做的事，不要用第三人稱或旁觀者口吻；通常直接省略主詞，必要時可用「我」，不要使用「本人」或「Theon」。
 
 ```markdown
 # PFF 評分表
@@ -76,6 +82,8 @@ description: Use only when the user's message explicitly contains the "pff" keyw
 ## 對專案的投入程度及承諾 Commitment
 
 ## 清楚的邏輯表達能力 Presentation
+
+## 領導能力 Leadership (目前跳過 不理會)
 
 ## 對專案工作氣氛的影響 Morale Influence
 ```
