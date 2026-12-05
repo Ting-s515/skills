@@ -5,3 +5,4 @@ synced/
 .system/
 .scratch/
 .trash/
+.claude/settings.local.json
