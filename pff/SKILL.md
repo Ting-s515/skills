@@ -1,6 +1,6 @@
 ---
 name: pff
-description: Use only when the user's message explicitly contains the "pff" keyword. Scan the current project's Git history for commits whose author name is "theon" (case-insensitive) and collect their messages, diffs and changed files as writing material. Consolidate those contribution materials into a standalone Markdown file under {UserProfile}/.claude/pff. Convert the collected evidence into performance review materials and draft narratives aligned with PFF evaluation criteria. Write for the direct supervisor: lead with quantified, concrete outcomes rather than activity descriptions or implementation details, and never fabricate numbers.
+description: Use only when the user's message explicitly contains the "pff" keyword. Scan the current project's Git history for commits whose author name is "theon" (case-insensitive) and collect their messages, diffs and changed files as writing material. Consolidate those contribution materials into a standalone Markdown file under {UserProfile}/.claude/pff. Convert the collected evidence into performance review materials and draft narratives aligned with PFF evaluation criteria. Write for the project PM: lead with quantified, concrete outcomes rather than activity descriptions or implementation details, and never fabricate numbers.
 ---
 
 # PFF 評分表
@@ -63,7 +63,7 @@ description: Use only when the user's message explicitly contains the "pff" keyw
 9. 若專案根目錄名稱包含檔名不合法字元，先轉成安全檔名再輸出；若目標目錄不存在，先建立目錄；永遠只維護同一個檔案，不產生重複檔案。若同專案檔案已存在，必須先讀取既有內容，只找出尚未被涵蓋的新增素材（例如較新的 commit 或新增文件），並將其補寫到對應評分區塊的段落之後；既有內容保持不變，也不重複撰寫已涵蓋的素材。若沒有新增素材，不修改檔案並告知使用者。
 10. 此技能的目的是先產出 PFF 初稿，減少使用者整理文件與打字的時間；依該專案 commit author 材料產出內容即可，不需負責內容的可推論性，也不需標示待確認或留下任何待補充的佔位符，使用者會在正式提交前自行修改。
 11. Git author、可追溯來源與專案貢獻素材是撰寫 PFF 的內部整理依據；除非使用者另外要求，最終輸出不要改成素材清單。
-12. 撰寫前必須先讀取此技能目錄下的 `references/PFF匯報法.md`，報告對象固定為直屬主管，並依該文件的寫作原則（成果量化包裝、英雄之旅、收斂成方法論、鐵律與自我檢查清單）撰寫各評分區塊。
+12. 撰寫前必須先讀取此技能目錄下的 `references/PFF匯報法.md`，報告對象固定為專案 PM，並依該文件的寫作原則（成果量化包裝、英雄之旅、收斂成方法論、鐵律與自我檢查清單）撰寫各評分區塊。
 
 ## 輸出格式
 
