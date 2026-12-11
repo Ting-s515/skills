@@ -1,6 +1,6 @@
 ---
 name: pff
-description: Use only when the user's message explicitly contains the "pff" keyword. Scan the current project's Git history for commits whose author name is "theon" (case-insensitive) and collect the related changes and docs. Consolidate those contribution materials into a standalone Markdown file under {UserProfile}/.claude/pff. Convert the collected evidence into performance review materials and draft narratives aligned with PFF evaluation criteria. Highlight measurable impact, professional growth, ownership, teamwork, and problem-solving contributions.
+description: Use only when the user's message explicitly contains the "pff" keyword. Scan the current project's Git history for commits whose author name is "theon" (case-insensitive) and collect the related changes and docs. Consolidate those contribution materials into a standalone Markdown file under {UserProfile}/.claude/pff. Convert the collected evidence into performance review materials and draft narratives aligned with PFF evaluation criteria. Write for the direct supervisor: lead with quantified, concrete outcomes rather than activity descriptions or implementation details, and never fabricate numbers.
 ---
 
 # PFF 評分表
@@ -58,15 +58,34 @@ description: Use only when the user's message explicitly contains the "pff" keyw
 4. 資料來源為該專案內 Git commit author 為 `theon`（不區分大小寫）的 commit 及其變更檔案，範圍不限於 `docs`。優先讀取 `docs` 內與需求、規格、提案、任務、回顧、決策紀錄、測試策略、bug fix、review 結果相關的內容，程式碼實作面（commit message 與 diff）僅作為輔助材料，用來補充 docs 未涵蓋的貢獻，不作為主要敘述依據。
 5. author 判斷以 Git commit author name（`%an`）為準，不是文件內容、Markdown frontmatter 或 metadata 內的 `author` 欄位；比對時不區分大小寫，`Theon`、`theon`、`THEON` 視為相同。可用 `git log -i --author="theon" --name-only --format="%an|%h|%s"` 列出 commit 與檔案，再逐檔以 `git log --follow --format="%an|%h|%s" -- <file>` 確認。
 6. 只納入 author 為 `theon` 的 commit 所涉及的內容；其他 author 的 commit、尚未提交或未追蹤的檔案，因無法由 Git 歷史確認歸屬，一律不納入。
-7. 從納入 commit 的內容與 Git 歷史回推並擷取可支撐 PFF 敘述的貢獻素材：完成事項、技術決策、問題分析、協作紀錄、風險處理、品質改善、測試或驗證結果、可量化影響。
+7. 從納入 commit 的內容與 Git 歷史回推並擷取可支撐 PFF 敘述的貢獻素材：完成事項、技術決策、問題分析、協作紀錄、風險處理、品質改善、測試或驗證結果、可量化影響。擷取時優先挖出可量化的數字，例如 commit 與功能數、修正的 bug 數、新增的測試案例數、涵蓋的模組或頁面數、移除或重構的程式碼量、流程步驟減少數、交付時間跨度、文件中記載的前後對比數據（效能、錯誤率、處理時間、人工作業次數）。
 8. 將資訊統整到 `{UserProfile}/.claude/pff`（目前執行者的 home 目錄下 `.claude/pff`），輸出為獨立 Markdown 檔案；路徑必須動態解析目前使用者，不可硬編碼特定帳號名稱。輸出檔名使用專案根目錄名稱 `<專案根目錄>.md`，例如 Windows 使用 `$env:USERPROFILE\.claude\pff\<專案根目錄>.md`，macOS/Linux 使用 `$HOME/.claude/pff/<專案根目錄>.md`。
 9. 若專案根目錄名稱包含檔名不合法字元，先轉成安全檔名再輸出；若目標目錄不存在，先建立目錄；永遠只維護同一個檔案，不產生重複檔案。若同專案檔案已存在，必須先讀取既有內容，只找出尚未被涵蓋的新增素材（例如較新的 commit 或新增文件），並將其補寫到對應評分區塊的段落之後；既有內容保持不變，也不重複撰寫已涵蓋的素材。若沒有新增素材，不修改檔案並告知使用者。
-10. 此技能的目的是先產出 PFF 初稿，減少使用者整理文件與打字的時間；依該專案 commit author 材料產出內容即可，不需負責內容的可推論性，也不需標示待確認或缺口，使用者會在正式提交前自行修改。
+10. 此技能的目的是先產出 PFF 初稿，減少使用者整理文件與打字的時間；依該專案 commit author 材料產出內容即可，不需負責內容的可推論性，也不需標示待確認；唯一例外是成果量化所需的數字無法從 Git 與文件取得時，依「成果量化撰寫原則」留下 `[待補充：指標]`，使用者會在正式提交前自行修改。
 11. Git author、可追溯來源與專案貢獻素材是撰寫 PFF 的內部整理依據；除非使用者另外要求，最終輸出不要改成素材清單。
+
+## 成果量化撰寫原則
+
+報告對象固定為直屬主管。主管已知道我在做什麼，關心的是進度、風險點與解決方案帶來的成果，因此 PFF 要讓主管看見「做到了什麼程度、帶來多少收益」，而不是「做了什麼」。
+
+1. **少講細節，多講成果**：不描述實作步驟、技術名詞堆疊、函式或檔案名稱；技術細節只保留到足以說明成果從何而來的程度。
+2. **成果不能是形容詞**：禁止只寫「大大提升」、「顯著優化」、「有效改善」、「順利完成」、「積極參與」；每個成果都要附上數字或可具體想像的畫面。
+3. **改寫公式**：`動作 + 量化幅度 + 從 A 到 B + 對使用者或團隊意味著什麼`。
+   - 原句：優化了查詢效能。
+   - 改寫：重構查詢流程，回應時間從 2 秒降到 100ms，使用者切換頁面不再需要等待。
+   - 原句：補齊了單元測試。
+   - 改寫：為 5 個核心模組補上 120 個測試案例，後續改版可在提交前攔截回歸問題，不再依賴人工逐頁點測。
+4. **數字來源**：優先使用 Git 與文件可直接計算或引用的數字，例如次數、數量、涵蓋範圍、時間跨度、前後對比；缺少絕對數字時，改用範圍與對比，例如「由每次上版手動檢查 3 個環境，改為一次指令完成」。
+5. **不編造數據**：Git 與文件都無法支撐的收益數字（例如節省工時、錯誤率下降比例），在句中保留 `[待補充：指標]`，例如「每月人工對帳時間從 `[待補充：原時數]` 降到 `[待補充：新時數]`」，不可自行虛構。
+6. **過程用困難到破局的敘事呈現**：描述困難時依「起點有多困難 → 為目標做了什麼 → 遇到什麼關卡、如何破局 → 達成並超出預期的量化結果」的順序，重點放在破局與結果，不寫成訴苦。
+   - 原句：這次遇到很多困難。
+   - 改寫：在沒有既有文件的舊系統上，先比對 3 種做法後選定 B 方案，最終在預定時程內完成上線。
+7. **將零散工作收斂成做法**：多個相似的修正或改善，合併為一套有名稱、可重複使用的做法並說明已套用的範圍，例如「整理出表單驗證共用規則，已套用到 8 個頁面」，避免逐條羅列零碎工作。
+8. **不寫未來計畫與承諾**：只寫已完成且可由材料支撐的成果，不撰寫未來推廣預期、明年目標或預估收益。
 
 ## 輸出格式
 
-最終輸出的 Markdown 必須符合 `# PFF 評分表` 格式，並依以下順序使用評分區塊作為主體；「領導能力 Leadership」目前職位不需填寫，保留標題與註記但不撰寫內容、不納入素材，其餘七個區塊每個撰寫約 400 到 500 個中文字，使用完整段落，不要條列素材、來源狀態或 Git 指令輸出。敘述視角為使用者本人自己撰寫 PFF，以第一人稱視角描述所做的事，不要用第三人稱或旁觀者口吻；通常直接省略主詞，必要時可用「我」，不要使用「本人」或「Theon」。
+最終輸出的 Markdown 必須符合 `# PFF 評分表` 格式，並依以下順序使用評分區塊作為主體；「領導能力 Leadership」目前職位不需填寫，保留標題與註記但不撰寫內容、不納入素材，其餘七個區塊每個撰寫約 400 到 500 個中文字，使用完整段落，不要條列素材、來源狀態或 Git 指令輸出；每個區塊至少包含 2 個量化成果，並遵守「成果量化撰寫原則」，輸出前逐段檢查是否仍有只用形容詞描述的成果。敘述視角為使用者本人自己撰寫 PFF，以第一人稱視角描述所做的事，不要用第三人稱或旁觀者口吻；通常直接省略主詞，必要時可用「我」，不要使用「本人」或「Theon」。
 
 ```markdown
 # PFF 評分表
