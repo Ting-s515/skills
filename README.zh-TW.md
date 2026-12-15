@@ -48,7 +48,7 @@ Ting-s515 維護的個人 AI agent skills 與 workflow instructions。
 | [`web-search`](web-search/) | 對時效性問題強制執行最新網路查證。 | 問題涉及目前版本、新聞、價格、政策或近期事實。 |
 | [`writing-blog-post`](writing-blog-post/) | 撰寫結構化 Markdown blog 文章。 | 明確要求撰寫或整理成 blog 文章。 |
 | [`writing-markdown`](writing-markdown/) | 產出結構化 Markdown 技術文件。 | 需要技術筆記、設計文件、流程說明或圖表化文件。 |
-| [`writing-training-doc`](writing-training-doc/) | 建立做中學風格的技術訓練材料。 | 需要 Lab、SOP、新人訓練或實作型課程內容。 |
+| [`writing-training-doc`](writing-training-doc/) | 建立做中學風格的技術訓練材料。 | 明確提到「教學類文檔」或「教學文檔」時使用。 |
 
 ## 使用方式
 

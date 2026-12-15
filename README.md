@@ -48,7 +48,7 @@ If you want a more complete and reliable Specification-Driven Development (SDD) 
 | [`web-search`](web-search/) | Enforces up-to-date web research for time-sensitive questions. | A question involves current versions, news, prices, policies, or recent facts. |
 | [`writing-blog-post`](writing-blog-post/) | Drafts structured Markdown blog posts. | You explicitly want content written or reorganized as a blog article. |
 | [`writing-markdown`](writing-markdown/) | Produces structured Markdown technical documents. | You need technical notes, design docs, diagrams, or process documentation. |
-| [`writing-training-doc`](writing-training-doc/) | Creates hands-on technical training material. | You need lab guides, SOPs, onboarding docs, or practical course content. |
+| [`writing-training-doc`](writing-training-doc/) | Creates hands-on technical training material. | You explicitly ask for a 教學類文檔 or 教學文檔 (training doc). |
 
 ## Usage
 
