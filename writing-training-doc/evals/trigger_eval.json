@@ -1,0 +1,22 @@
+[
+  {"query": "幫我寫一份 Docker Compose 的教學文檔，對象是剛進公司的後端新人，要從 docker-compose.yml 的 services、volumes、networks 一路講到怎麼起本機的 postgres + redis 環境", "should_trigger": true},
+  {"query": "我想做一份 Redis 快取的教學類文檔，讓組內 junior 了解 cache-aside 跟 write-through 差在哪，最好有可以照著做的 lab", "should_trigger": true},
+  {"query": "請把我們專案的 JWT 登入流程整理成教學文檔，src/auth/ 底下那些檔案，學員要能自己從 log 判斷 token 過期還是簽章錯誤", "should_trigger": true},
+  {"query": "教學文檔：Git rebase 與 merge 的差別，要有實際操作步驟跟練習題", "should_trigger": true},
+  {"query": "下週要帶實習生，幫我產一份 kubectl 基本操作的教學類文檔，從 get pods、describe、logs 到 port-forward", "should_trigger": true},
+  {"query": "可以幫我把 React Query 的用法寫成教學文檔嗎？我們 frontend/src/hooks 裡已經有 useOrders 可以當範例", "should_trigger": true},
+  {"query": "需要一份 GitHub Actions CI 的教學類文檔，主題是怎麼幫 .NET 專案加上 build + test workflow，讀者是 QA 轉 RD 的同事", "should_trigger": true},
+  {"query": "寫個 EF Core migration 的教學文檔給新人，包含 add-migration、update-database，還有 migration 衝突怎麼排查", "should_trigger": true},
+  {"query": "幫我整理一份 Nginx reverse proxy 設定的教學類文檔，要讓學員改完 nginx.conf 後能自己用 curl 驗證", "should_trigger": true},
+  {"query": "我們團隊要辦內訓，主題是 PostgreSQL index，幫我寫教學文檔，含 explain analyze 的觀察練習", "should_trigger": true},
+  {"query": "幫我把 payment-service 的架構整理成技術資訊文檔，包含模組關係、對外 API 跟 DB table，給新加入的同事參考", "should_trigger": false},
+  {"query": "寫一份資訊文檔說明我們 Kafka topic 的命名規則、partition 數量和 retention 設定", "should_trigger": false},
+  {"query": "請產出這次 order 模組重構的技術資訊文檔，用 Mermaid 畫出新的呼叫流程", "should_trigger": false},
+  {"query": "幫我寫一份 SOP，內容是 production 部署前要檢查的項目跟 rollback 步驟", "should_trigger": false},
+  {"query": "下個月新人報到，幫我準備新人訓練材料，主題是我們的 monorepo 結構跟開發流程", "should_trigger": false},
+  {"query": "幫我寫課程講義，主題是 TypeScript generics，大概 2 小時的份量", "should_trigger": false},
+  {"query": "把 docs/infra/ 底下那些零散筆記整理成一份資訊文檔，說明各環境的 URL、帳號申請流程和負責人", "should_trigger": false},
+  {"query": "整理成操作手冊：怎麼在 Azure portal 上重啟 App Service 跟查看 log stream", "should_trigger": false},
+  {"query": "幫我寫一份 Vue 3 Composition API 的 Lab 文件，讓學員一步步把 Options API 元件改寫", "should_trigger": false},
+  {"query": "這個 Spring Boot 專案沒有任何文件，幫我產一份技術資訊文檔，列出設定檔、profile 差異跟啟動方式", "should_trigger": false}
+]
