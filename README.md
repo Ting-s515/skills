@@ -26,6 +26,7 @@ If you want a more complete and reliable Specification-Driven Development (SDD) 
 | Skill | Purpose | Use When |
 | --- | --- | --- |
 | [`ac-to-test`](ac-to-test/) | Converts acceptance criteria into red-test skeletons. | You have an `AC.md` or Given/When/Then criteria and want test boundaries before implementation. |
+| [`agent-progress-check`](agent-progress-check/) | Checks whether an Orca bot or worker is still making progress or silently stuck, without waking or interrupting it. | An agent has been running for a long time and you want to know whether it is still working. |
 | [`apply`](apply/) | Implements a prepared proposal with a test-first workflow. | You have a `docs/propose/...` feature folder and want to start or continue implementation. |
 | [`bdd-unit-test`](bdd-unit-test/) | Adds BDD-style unit tests for existing code. | You need focused happy-path, edge-case, and error-case tests for target files. |
 | [`clarify-flow`](clarify-flow/) | Rewrites messy business flows into precise structured steps. | Requirements contain unclear branches, loops, or mixed decision logic. |

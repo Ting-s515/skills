@@ -26,6 +26,7 @@ Ting-s515 維護的個人 AI agent skills 與 workflow instructions。
 | Skill | 用途 | 使用時機 |
 | --- | --- | --- |
 | [`ac-to-test`](ac-to-test/) | 將驗收條件轉成預設紅燈的測試骨架。 | 已有 `AC.md` 或 Given/When/Then 驗收條件，且想先建立實作前的測試邊界。 |
+| [`agent-progress-check`](agent-progress-check/) | 判斷 Orca 的 bot 或 worker 是否仍在推進進度或已靜默卡住，不叫醒也不打斷它。 | 某個 agent 跑了很久，想確認它是否還在工作。 |
 | [`apply`](apply/) | 依 test-first 流程實作已規劃好的 proposal。 | 已有 `docs/propose/...` 功能資料夾，並要開始或繼續實作。 |
 | [`bdd-unit-test`](bdd-unit-test/) | 為既有程式碼補上 BDD 風格單元測試。 | 需要針對指定檔案補 Happy Path、Edge Case 與 Error Case 測試。 |
 | [`clarify-flow`](clarify-flow/) | 將混亂的業務流程整理成精確結構化步驟。 | 需求中分支、迴圈或判斷條件混在文字裡，不容易對齊。 |
