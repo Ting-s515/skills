@@ -32,10 +32,15 @@ description: 判斷 Orca 的 bot 或 worker 是還在推進進度，還是靜默
 - 單一工具長時間執行（build、test、等待）時 updatedAt 不前進，會判成疑似卡住（2026-12-16 實測）。目前工具是這類指令時，多半還在跑。
 - 模型長時間思考、未呼叫工具時推測也會如此，尚未驗證。
 
+## 已驗證
+
+- Claude 的 bot 對話與已結束的終端機 worker（2026-12-16）
+- Copilot worker（structured 模式）：會列出 agentType=copilot、state=working，updatedAt 隨工具呼叫前進；`-SampleSeconds 30` 期間有變化判為有進度（2026-12-16）
+
 ## 尚未驗證
 
 下列分支還沒實測過，實際用到時確認結果，並更新本節：
 
 - working 狀態的終端機 worker（依工作區 lastOutputAt 判斷）
-- `-SampleSeconds` 期間有變化而判為有進度
+- Codex 等其他 agent 類型
 - 子代理 children 是否帶 updatedAt
