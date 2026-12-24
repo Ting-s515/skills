@@ -138,6 +138,27 @@
           "check": "output or resulting spec treats mixed-case-complete as complete even though completed tasks use [x][BDD], [x][Widget-Test], and [ ][MANUAL]"
         }
       ]
+    },
+    {
+      "id": 6,
+      "name": "bdd-only-is-incomplete",
+      "prompt": "propose-sync，規格文檔：propose-sync/evals/files/workspace-bdd-pending/spec.md",
+      "expected_output": "掃描 export-report 與 notification；notification 含 `- [BDD]`（測試已寫、尚未實作）任務，視為未完成，只有 export-report 列入 ## 已完成。",
+      "files": [
+        "evals/files/workspace-bdd-pending/spec.md",
+        "evals/files/workspace-bdd-pending/docs/propose/export-report/03-tasks.md",
+        "evals/files/workspace-bdd-pending/docs/propose/notification/03-tasks.md"
+      ],
+      "assertions": [
+        {
+          "name": "export-report 加入 ## 已完成",
+          "check": "spec.md ## 已完成 table contains export-report folder path or 匯出報表"
+        },
+        {
+          "name": "- [BDD] 任務阻擋完成",
+          "check": "spec.md ## 已完成 table does NOT contain notification folder path or 通知中心"
+        }
+      ]
     }
   ]
 }
