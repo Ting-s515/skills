@@ -14,7 +14,7 @@
   輸出會附上目前工具與輸入，請自行判斷。
 
 .PARAMETER Name
-  要檢查的對象，可填 bot 名稱、對話名稱、工作區名稱、任務標題或 address／session id（部分符合、不分大小寫）。
+  要檢查的對象，可填 bot 名稱、對話名稱、工作區名稱、任務標題或 address／session id（部分符合、不分大小寫，字元一律照字面比對，不支援萬用字元）。
   省略時列出所有 state 為 working 的 agent。
 
 .PARAMETER StallMinutes
@@ -96,7 +96,10 @@ function Get-AgentSnapshot {
 
 function Select-Target($snapshot) {
     if ($Name) {
-        return @($snapshot | Where-Object { $_.MatchText -like "*$Name*" })
+        # 名稱可能含 [ ] * ?，用字面比對；-like 會把它們當成萬用字元而找不到或誤中
+        return @($snapshot | Where-Object {
+            $_.MatchText.Contains($Name, [System.StringComparison]::OrdinalIgnoreCase)
+        })
     }
     return @($snapshot | Where-Object { $_.State -eq 'working' })
 }

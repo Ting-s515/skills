@@ -15,7 +15,7 @@ description: 判斷 Orca 的 bot 或 worker 是還在推進進度，還是靜默
 
 ## 參數與結束碼
 
-- `-Name`：部分符合、不分大小寫；省略時列出所有 state 為 working 的 agent。
+- `-Name`：部分符合、不分大小寫，照字面比對（不支援 `*`、`?` 萬用字元）；省略時列出所有 state 為 working 的 agent。
 - `-StallMinutes`：最後活動距今超過幾分鐘算疑似卡住，預設 5。
 - `-SampleSeconds`：間隔秒數取第二次快照比對，期間有變化就判為有進度。
 - `-Json`：輸出 JSON。
