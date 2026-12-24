@@ -68,7 +68,8 @@ Claude Code 不讀 Copilot 的完整輸出，只看腳本回傳的一行 JSON �
    | `ok` 且測試綠燈 | 進入專案的 commit 流程 |
    | `ok` 但測試仍紅 | 把失敗摘要（只貼失敗測試名稱與錯誤前幾行）附加到 task.md，再派一次；含第一次派工總共最多派 2 次 |
    | `tests_modified` | 用 Claude 寫的版本還原測試檔，在 task.md 重申禁止改測試後重派；再犯就由 Claude Code 接手 |
-   | `quota` / `rate_limit` | 告知使用者原因，Claude Code 直接接手實作 |
+   | `limitHint: true` 且測試仍紅 | 輸出提到額度或速率字樣但不足以判定；先看 `tail`，確認是額度問題就比照下一列，否則依測試結果處理 |
+   | `quota` / `rate_limit` | 先看 `modifiedTests`，不是空的就還原測試檔；告知使用者原因，Claude Code 直接接手實作 |
    | `failed`（非零結束碼） | 看 `tail` 判斷；環境問題先修再重派一次，否則 Claude Code 接手 |
    | 派滿 2 次（含第一次）仍紅 | Claude Code 接手，在既有修改上繼續，不要從頭重寫 |
 
@@ -76,6 +77,8 @@ Claude Code 不讀 Copilot 的完整輸出，只看腳本回傳的一行 JSON �
 
 ## 注意
 
+- 額度判斷：完整的 CLI 額度句子直接採信；只出現 `quota`、`rate limit` 等字樣時，要同時有非零結束碼或工作區沒有任何變更才算用盡。
+  額度真正用盡時的結束碼與輸出**尚未實測**（只依 `copilot help limits`／`billing` 與模擬輸出驗證）；實際遇到時確認並更新本段。
 - `--yolo` 下仍生效的保護只有 `--deny-tool`（腳本已擋 git commit/push/reset/checkout/restore/stash/clean 與測試路徑寫入）。
   實測（Copilot CLI 1.0.116）：被要求建立 `__tests__/x.test.ts` 時，Copilot 改用 shell 建檔，`write()` deny 擋不住；
   因此測試檔保護以 `-TestFiles` hash 比對與第 4 步 `git diff` 為準，deny 規則只是第一道防線。

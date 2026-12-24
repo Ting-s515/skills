@@ -89,22 +89,68 @@ function Get-TestFileHash([string[]] $files) {
 }
 $before = Get-TestFileHash $TestFiles
 
+# 工作區內容指紋；用來分辨「額度用盡、什麼都沒做」與「成功實作了名稱含 quota 的功能」。
+# 非 git 目錄或讀取失敗時回傳 $null，代表無法判斷
+function Get-WorkTreeFingerprint {
+    $diff = & git -C $WorkDir diff HEAD --no-ext-diff 2>$null | Out-String
+    if ($LASTEXITCODE -ne 0) { return $null }
+    # core.quotepath=false：避免中文檔名被跳脫後找不到檔案
+    $untracked = & git -C $WorkDir -c core.quotepath=false ls-files --others --exclude-standard --full-name ':/' 2>$null
+    if ($LASTEXITCODE -ne 0) { return $null }
+    $root = (& git -C $WorkDir rev-parse --show-toplevel 2>$null | Out-String).Trim()
+    $logRoot = (Resolve-Path -LiteralPath $LogDir).Path
+    $hashes = foreach ($f in $untracked) {
+        $full = [System.IO.Path]::GetFullPath((Join-Path $root $f))
+        # 本腳本自己的 log 不算實作變更
+        if ($full.StartsWith($logRoot, [System.StringComparison]::OrdinalIgnoreCase)) { continue }
+        $item = Get-Item -LiteralPath $full -Force -ErrorAction SilentlyContinue
+        if ($null -eq $item) { continue }
+        # 被其他程式占用的檔案（例如 dev server 的 log）讀不到內容，改用大小與修改時間，不中斷派工
+        try { "$f=$((Get-FileHash -LiteralPath $full -ErrorAction Stop).Hash)" }
+        catch { "$f=$($item.Length):$($item.LastWriteTimeUtc.Ticks)" }
+    }
+    return $diff + "`n" + ($hashes -join "`n")
+}
+$treeBefore = Get-WorkTreeFingerprint
+
 & copilot @copilotArgs *> $logFile
 $exitCode = $LASTEXITCODE
 $log = Get-Content -LiteralPath $logFile -Raw -Encoding utf8
 if ($null -eq $log) { $log = '' }
 
-# 額度與速率限制的訊息字樣取自 `copilot help limits` / `copilot help billing`
+$logLines = @($log -split "`r?`n" | Where-Object { $_.Trim() })
+$treeAfter = Get-WorkTreeFingerprint
+$noChange = $null -ne $treeBefore -and $treeBefore -ceq $treeAfter
+
+# CLI 自己輸出的完整句子，取自 `copilot help limits` / `copilot help billing`。
+# 限定在行首，避免把 Copilot 描述實作內容的文字（例如引用錯誤訊息）當成額度用盡
+$rateSentence = "^\s*(?:Error:\s*)?(?:You['’]ve hit (?:the|your)(?: \w+)? rate limit|You['’]ve reached your weekly rate limit|Copilot received too many requests)"
+$quotaSentence = '^\s*(?:Error:\s*)?(?:Session limit reached|Plan: 100% used)'
+# 寬鬆字樣單獨出現不足以判斷，需搭配「非零結束碼」或「工作區完全沒變」
+$rateWord = 'rate[ -]?limit|too many requests'
+$quotaWord = 'quota|100% used|Session limit|AI credit limit|out of (?:AI )?credits'
+$lastLines = @($logLines | Select-Object -Last 15)
+
+# 額度用盡時的結束碼與實際輸出尚未實測，因此不依賴單一條件：
+# 完整句子直接採信；寬鬆字樣要有佐證；其餘以 limitHint 提醒呼叫端人工確認，不靜默漏掉
+$corroborated = $exitCode -ne 0 -or $noChange
 $status = 'ok'
-if ($log -match "rate limit|You've hit|You've reached your weekly") {
+if ($logLines -match $rateSentence) {
     $status = 'rate_limit'
 }
-elseif ($log -match 'quota|100% used|Session limit reached|AI credit limit') {
+elseif ($logLines -match $quotaSentence) {
+    $status = 'quota'
+}
+elseif ($corroborated -and ($lastLines -match $rateWord)) {
+    $status = 'rate_limit'
+}
+elseif ($corroborated -and ($lastLines -match $quotaWord)) {
     $status = 'quota'
 }
 elseif ($exitCode -ne 0) {
     $status = 'failed'
 }
+$limitHint = $status -in 'ok', 'failed' -and [bool]($logLines -match "$rateWord|$quotaWord")
 
 $after = Get-TestFileHash $TestFiles
 $modifiedTests = @($TestFiles | Where-Object { $before[$_] -ne $after[$_] })
@@ -118,6 +164,7 @@ $tail = ($log -split "`r?`n" | Where-Object { $_ -and $_ -notmatch '^Warning: Sk
     status   = $status
     exitCode = $exitCode
     modifiedTests = $modifiedTests
+    limitHint = $limitHint
     log      = $logFile
     usage    = $usageFile
     tail     = $tail
