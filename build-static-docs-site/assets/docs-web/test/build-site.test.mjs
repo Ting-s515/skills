@@ -141,6 +141,9 @@ test("提供 Mermaid 全螢幕縮放與拖曳閱讀器", async () => {
   assert.match(source, /addEventListener\("pointermove"/);
   assert.match(style, /\.diagram-dialog::backdrop/);
   assert.match(style, /\.mermaid-frame\s*{[^}]*width: 100%;/s);
+  // mermaid 13 的 <svg> 也有 mermaid class，未限定 div 的選擇器會誤套到圖表本身。
+  assert.match(style, /div\.mermaid\s*{/);
+  assert.doesNotMatch(style, /(?<!div)\.mermaid(?![-\w])/);
   assert.doesNotMatch(style, /calc\(100vw - 320px/);
 });
 

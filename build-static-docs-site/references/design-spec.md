@@ -83,7 +83,7 @@
 | 套件 | 版本 | 責任 |
 | --- | --- | --- |
 | `esbuild` | `0.28.1` | bundle 與 minify browser `app.mjs` |
-| `mermaid` | `11.17.2` | browser 端產生 SVG |
+| `mermaid` | `13.0.0` | browser 端產生 SVG |
 | `unified` | `11.0.5` | Markdown 轉換 pipeline |
 | `remark-parse` | `11.0.0` | 解析 Markdown |
 | `remark-gfm` | `4.0.1` | 支援 GitHub Flavored Markdown |
@@ -224,13 +224,17 @@ Mermaid 初始化必須使用：
 }
 ```
 
-只有目前顯示文件中尚未處理的 `.mermaid` 才執行 `mermaid.run()`。Render 成功後再建立放大控制，避免重複初始化或重複增加按鈕。
+只有目前顯示文件中尚未處理的 `div.mermaid` 才執行 `mermaid.run()`。Render 成功後再建立放大控制，避免重複初始化或重複增加按鈕。
+
+mermaid 13 輸出的 `<svg>` 根節點也帶有 `mermaid` class，因此 CSS 與 JavaScript 的選擇器一律寫成 `div.mermaid`，避免內距、邊框套到圖上而壓縮圖表。
+
+mermaid 13 將部分功能改為選用外掛，模板預設不安裝：圖內數學式（`$$…$$`）未安裝時會顯示 TeX 原文，節點標籤只支援 `<br>`、`<b>` 等基本標記，其他 HTML 會照原文顯示。文件確實用到圖內數學式時，才安裝與 `mermaid` 同版本的 `@mermaid-js/plugin-math`，並在 `mermaid.initialize()` 前呼叫 `mermaid.registerPlugins([math])`；這會使 `app.mjs` 增加約 1.9 MB。
 
 一般閱讀狀態必須遵守：
 
 - `.mermaid-frame` 固定 `width: 100%`，只能位於滿版 Markdown 主欄內。
 - 絕對禁止使用 viewport 計算、負 margin、translate 或其他方式讓圖表突破主欄。
-- `.mermaid` 可橫向捲動，使用 `#faf4e7` 背景、淡棕邊框、圓角及內距。
+- `div.mermaid` 可橫向捲動，使用 `#faf4e7` 背景、淡棕邊框、圓角及內距。
 - 每張圖右上角提供 `🔍 放大` 按鈕；直接點擊圖表也可以開啟。
 - 圖表本身可取得 focus，按 `Enter` 或空白鍵也能開啟。
 

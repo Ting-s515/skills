@@ -179,7 +179,7 @@ function restoreDiagram() {
 
 function enhanceMermaid(panel) {
   const diagrams = panel.querySelectorAll(
-    '.mermaid[data-processed]:not([data-zoom-ready])',
+    'div.mermaid[data-processed]:not([data-zoom-ready])',
   );
 
   for (const diagram of diagrams) {
@@ -314,7 +314,8 @@ function enhanceCodeBlocks(panel) {
 }
 
 async function renderMermaid(panel) {
-  const nodes = panel.querySelectorAll(".mermaid:not([data-processed])");
+  // mermaid 13 輸出的 <svg> 也帶有 mermaid class，限定 div 才不會把已渲染的圖當成原始碼重跑。
+  const nodes = panel.querySelectorAll("div.mermaid:not([data-processed])");
 
   if (nodes.length === 0) {
     enhanceMermaid(panel);

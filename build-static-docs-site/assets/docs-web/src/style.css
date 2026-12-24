@@ -385,7 +385,8 @@ a:focus-visible {
   margin: 1.75rem 0;
 }
 
-.mermaid {
+/* 限定 div：mermaid 13 輸出的 <svg> 也帶有 mermaid class，套到內距與邊框會壓縮圖表。 */
+div.mermaid {
   overflow-x: auto;
   margin: 0;
   padding: 1.25rem;
@@ -396,7 +397,7 @@ a:focus-visible {
   text-align: center;
 }
 
-.mermaid:focus-visible,
+div.mermaid:focus-visible,
 .diagram-zoom-button:focus-visible,
 .diagram-dialog-controls button:focus-visible {
   outline: 3px solid #8f681e;
