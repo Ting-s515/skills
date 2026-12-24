@@ -37,7 +37,6 @@
 <site-directory>/
 ├─ package.json
 ├─ package-lock.json
-├─ prompt.md
 ├─ script/
 │  ├─ build-site.mjs
 │  └─ server.mjs
