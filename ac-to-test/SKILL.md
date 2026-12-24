@@ -12,79 +12,47 @@ description: >
 
 # AC to Test（從 AC 產出測試骨架）
 
-## 目的
-
-將 AC.md 的每一條驗收條件（AC-001, AC-002...）直接轉換為測試骨架：
-
-- 測試名稱帶 AC 編號，1:1 對應 AC 條目
-- Given/When/Then 保留為註解，清楚說明行為意圖
-- 測試預設失敗（紅燈），強迫實作者回來補上真實斷言
-- 不依賴實作檔案，實作前即可執行
-
-## 輸入
-
-- **AC.md 路徑**（或直接貼上 AC 文件內容）
-- **目標語言**（TypeScript / C# / Java / Python / Flutter/Dart，或其他語言）— 若未指定，詢問使用者
+將 AC.md 的每一條驗收條件（AC-001, AC-002...）1:1 轉換為預設失敗的測試骨架，不依賴實作檔案，實作前即可執行。
 
 ## 執行步驟
 
-1. **判別目標語言**：若使用者未指定，詢問後再產出
-2. **讀取對應語言的 reference 骨架**（見下表）
-3. **讀取 AC.md**，識別功能名稱、每條 AC 的編號、分類、Given / When / Then / And
-4. **對應測試案例**：每條 AC → 一個測試 block，依 reference 格式產出
-5. **寫入測試檔案**，存放於對應語言的測試目錄
+1. **判別目標語言**：TypeScript、C#、Java、Python、Flutter/Dart 或其他語言。使用者未指定，也無法從指定的副檔名得知時，**詢問後再產出**
+2. **讀取語言差異**：語言在下表時，讀取 `references/skeleton.md` 中該語言的段落；不在下表時依該語言主流框架與慣例處理，不需告知使用者
+3. **讀取 AC.md**，取得功能名稱與每條 AC 的編號、分類、Given / When / Then / And
+4. **寫入測試檔案**：每條 AC 對應一個測試
 
-## 語言判別規則
+## 檔案命名與位置
 
-根據使用者指定語言（或副檔名）判別，分兩條路徑處理：
+去掉 `AC-` 前綴，依語言慣例轉換；以 `AC-coupon-apply.md` 為例：
 
-### 已知語言（有 reference 骨架）
+| 語言 | 檔名 | 輸出位置 |
+|------|------|---------|
+| TypeScript | `coupon-apply.test.ts` | 同目錄的 `__tests__/` |
+| C# | `CouponApplyTest.cs` | 對應的 `.Tests` 專案資料夾 |
+| Java | `CouponApplyTest.java` | `src/test/java/` 對應套件路徑 |
+| Python | `test_coupon_apply.py` | `tests/`，與 src 結構相同 |
+| Flutter/Dart | `coupon_apply_test.dart` | `test/`，與 lib 結構相同 |
 
-| 語言 | 載入 Reference | 輸出位置 | 檔案命名 |
-|------|--------------|---------|---------|
-| TypeScript | `references/typescript-skeleton.test.ts` | 同目錄的 `__tests__/` | `{feature-name}.test.ts` |
-| C# | `references/csharp-skeleton-test.cs` | 對應的 `.Tests` 專案資料夾 | `{FeatureName}Test.cs` |
-| Java | `references/java-skeleton-test.java` | `src/test/java/` 對應套件路徑 | `{FeatureName}Test.java` |
-| Python | `references/python-skeleton-test.py` | `tests/` 資料夾，保持與 src 相同結構 | `test_{feature_name}.py` |
-| Flutter/Dart | `references/dart-skeleton-test.dart` | `test/` 資料夾，保持與 lib 相同結構 | `{feature_name}_test.dart` |
-
-**執行說明：**
-- 判別語言後，**只讀取對應語言的 reference 檔**
-- 依照 reference 的骨架格式，將 AC 條目逐一對應填入
-
-### 未知語言（無 reference 骨架，fallback）
-
-語言不在上表時，直接以 LLM 通用知識處理：
-- 根據語言推斷其主流測試框架（如 `.go` → `testing` 套件、`.rb` → RSpec、`.swift` → XCTest）
-- 套用相同的 AC 編號命名規則（`AC001_Given..._When..._Should...`）與紅燈佔位原則
-- 依該語言慣例決定檔案命名與輸出位置
-- 不讀取任何 reference 檔案，不需告知使用者
-
-## 檔案命名轉換
-
-去掉 `AC-` 前綴，依語言慣例轉換：
-
-| 輸入 AC 檔 | TypeScript | C# | Java | Python | Flutter/Dart |
-|-----------|-----------|-----|------|--------|-------------|
-| `AC-coupon-apply.md` | `coupon-apply.test.ts` | `CouponApplyTest.cs` | `CouponApplyTest.java` | `test_coupon_apply.py` | `coupon_apply_test.dart` |
-
-## 測試命名規則
+## 測試命名
 
 格式：`AC{編號}_Given{前置條件}_When{動作}_Should{預期行為}`
 
-- 編號補零對齊：AC-001 → `AC001`，AC-010 → `AC010`
-- 從 Given/When/Then 萃取關鍵詞，保持簡潔（3-5 個英文單字）
-- 使用業務語言，不使用技術術語
-- Python 方法名加 `test_` 前綴
+- 編號沿用三位數：AC-001 → `AC001`，AC-010 → `AC010`
+- 從 Given/When/Then 萃取關鍵詞，每段 3-5 個英文單字以內，使用業務語言，不用技術術語
 
-## 紅燈佔位原則
+## 每個測試的內容
 
-每個測試結尾必須有對應語言的紅燈佔位，確保沒有真實斷言前測試一定失敗。實作完成後移除佔位行並補上真實斷言。
+依序包含：
 
-## 輸出規範
+1. 測試上方的註解：`AC-001 {分類} — {描述}`
+2. `Given:`、`When:`、`Then:`、`And:` 註解，保留 AC 原文
+3. `TODO:` 與註解掉的預期呼叫、斷言草稿，數值與錯誤碼取自該條 AC
+4. **紅燈佔位**：結尾必須有一行讓測試一定失敗的敘述，並註明「紅燈佔位，實作完成後移除此行」
 
-1. 寫入對應語言的測試目錄
-2. 告知使用者：
-   - 測試檔案路徑
-   - 共產出幾條測試
-   - 下一步：「實作完成後，將各測試的 TODO 替換為實際呼叫，並移除紅燈佔位行」
+檔案開頭註明由哪份 AC 檔產出，以及實作完成後要將 TODO 換成實際呼叫與斷言。
+
+## 完成後告知使用者
+
+- 測試檔案路徑
+- 共產出幾條測試
+- 下一步：「實作完成後，將各測試的 TODO 替換為實際呼叫，並移除紅燈佔位行」
