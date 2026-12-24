@@ -172,13 +172,13 @@ class ValidateSkillPortabilityTest(unittest.TestCase):
 
             self.assertTrue(any(item.message == "Windows 相對路徑分隔符" for item in findings))
 
-    def test_remove_nul_exception_does_not_hide_user_path(self) -> None:
+    def test_allowed_match_does_not_hide_user_path(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            skill_root = root / "remove-nul"
+            skill_root = root / "search-local-skill"
             skill_root.mkdir()
             (skill_root / "SKILL.md").write_text(
-                '| `cmd /c "del \\\\?\\C:\\...\\nul"` | Windows 範例 | '
+                "搜尋 `~/.claude/skills/`，另見 "
                 "`C:\\Users\\someone\\secret.txt`\n",
                 encoding="utf-8",
             )

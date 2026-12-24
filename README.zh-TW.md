@@ -5,7 +5,7 @@
 
 Ting-s515 維護的個人 AI agent skills 與 workflow instructions。
 
-這個 repository 是公開的 skill library，收錄可重用的 agent 行為，例如需求規劃、BDD 測試產生、code review、文件流程、本地知識庫查詢與網路搜尋結果保存。
+這個 repository 是公開的 skill library，收錄可重用的 agent 行為，例如需求規劃、BDD 測試產生、code review、文件流程與本地知識庫查詢。
 
 ## 相關 Workflow
 
@@ -41,12 +41,10 @@ Ting-s515 維護的個人 AI agent skills 與 workflow instructions。
 | [`propose`](propose/) | 將需求整理成澄清流程、Gherkin 與任務清單。 | 需要在實作前規劃功能，或先分流 bug fix。 |
 | [`propose-sync`](propose-sync/) | 將已完成 proposal 狀態同步回需求文件。 | 需要把 `docs/propose/` 的完成狀態回寫到原始規格。 |
 | [`react-design`](react-design/) | 提供 React component、hook、service 與狀態設計準則。 | 正在建立或重構 React 程式碼，需要架構邊界。 |
-| [`remove-nul`](remove-nul/) | 移除 Windows 保留裝置名稱造成的異常檔案。 | `git status` 顯示 `nul`、`con`、`aux` 等一般工具刪不掉的檔案。 |
 | [`req-interview`](req-interview/) | 進行互動式需求或架構訪談。 | 需要討論邊界案例、遺漏情境或技術決策，直到收斂。 |
 | [`search-local-skill`](search-local-skill/) | 搜尋本機 skill 目錄與描述。 | 需要列出、尋找或瀏覽可用的 local skills。 |
 | [`slim-doc`](slim-doc/) | 壓縮既有 Markdown 規格，移除過多實作細節。 | 需要縮短文件，但保留 API、圖表與核心資料結構。 |
 | [`tdd-general`](tdd-general/) | 不綁定框架的紅綠 TDD 循環指引，含接縫、好測試與替身準則。 | 想以測試先行開發功能或修 bug，且專案沒有自己的 TDD skill。 |
-| [`web-search`](web-search/) | 對時效性問題強制執行最新網路查證。 | 問題涉及目前版本、新聞、價格、政策或近期事實。 |
 | [`writing-blog-post`](writing-blog-post/) | 撰寫結構化 Markdown blog 文章。 | 明確要求撰寫或整理成 blog 文章。 |
 | [`writing-markdown`](writing-markdown/) | 產出結構化 Markdown 技術文件。 | 需要技術筆記、設計文件、流程說明或圖表化文件。 |
 | [`writing-training-doc`](writing-training-doc/) | 建立做中學風格的技術訓練材料。 | 明確提到「教學類文檔」或「教學文檔」時使用。 |

@@ -44,8 +44,6 @@ ESCAPE_ONLY_RELATIVE_MATCHES = {
     r".\v",
 }
 INTENTIONAL_PLATFORM_MATCHES = {
-    # 這個完整 match 必須展示 Windows 保留裝置路徑，否則無法說明故障原因。
-    ("remove-nul/SKILL.md", "Windows drive-letter 絕對路徑"): (r"C:\...\nul",),
     # 搜尋技能需要列出兩種工具的預設目錄，才能依目前工具選擇正確來源。
     ("search-local-skill/SKILL.md", "假設 skill 固定安裝在 ~/.claude/skills"): (
         "~/.claude/skills/",
