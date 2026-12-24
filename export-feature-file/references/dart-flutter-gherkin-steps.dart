@@ -1,6 +1,7 @@
 // Flutter/Dart (flutter_gherkin) Step Definitions 範例
 //
 // 框架：flutter_gherkin（Cucumber Expression 原生支援）
+// 注意：僅供已使用此套件的專案；穩定版 2.0.0 自 2021 年後未更新，新專案改用 bdd_widget_test
 // Scope：不支援，在 FlutterTestConfiguration.stepDefinitions 集中註冊所有步驟
 // 命名：數字後綴代表參數數量（given1 = 1 個參數、when0 = 0 個參數）
 //
