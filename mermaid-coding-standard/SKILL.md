@@ -60,6 +60,8 @@ UserProfile["User Profile"]
 
 ## Node Label
 
+This section applies to `flowchart` / `graph` diagrams. In sequence diagrams, write participant aliases without quotes (`participant Api as File API`), because the quotes would be displayed.
+
 1. All Node Labels must be enclosed in double quotes (`"`).
 2. Do not omit quotes even if the label contains only alphanumeric characters.
 3. This rule applies to English, Chinese, paths, URLs, and all other text.
@@ -78,6 +80,8 @@ E["User Settings"]
 ---
 
 ## Edge Label
+
+This section applies to `flowchart` / `graph` diagrams. In sequence and state diagrams, text after `:` is displayed literally, so write `Api->>Db: Save order` without quotes.
 
 1. All Edge Labels must be enclosed in double quotes (`"`).
 2. Never use unquoted edge labels.
@@ -120,8 +124,8 @@ flowchart LR
 
 Before returning Mermaid code, verify:
 
-1. Every Node Label is quoted.
-2. Every Edge Label is quoted.
+1. In flowcharts, every Node Label is quoted.
+2. In flowcharts, every Edge Label is quoted; in sequence and state diagrams, message and transition text is not.
 3. Every Node ID uses only letters, numbers, or underscores.
 4. No label uses `\n`; use `<br>` instead.
 5. The diagram is inside a `mermaid` fenced code block when returned in Markdown.
