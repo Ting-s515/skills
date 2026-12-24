@@ -31,12 +31,12 @@
 | claude &lt;command&gt; --help | 顯示指定主命令的用法，例如 claude mcp --help。 |
 | claude --version | 顯示本機 CLI 版本。 |
 
-### 本機 Windows 安裝查詢
+### 本機安裝位置查詢
 
-本機實測版本為 2.1.330。若 PowerShell 找不到 claude，可用已確認的安裝位置查詢：
+本機實測版本為 2.1.330（Windows）。若目前 shell 找不到 claude，可用原生安裝程式的預設位置查詢：
 
-    & "$env:USERPROFILE\.local\bin\claude.exe" --version
-    & "$env:USERPROFILE\.local\bin\claude.exe" --help
+    & "$env:USERPROFILE\.local\bin\claude.exe" --version   # Windows PowerShell；macOS/Linux："$HOME/.local/bin/claude" --version
+    & "$env:USERPROFILE\.local\bin\claude.exe" --help      # Windows PowerShell；macOS/Linux："$HOME/.local/bin/claude" --help
 
 不同電腦的安裝路徑可能不同；一般安裝並設定好 PATH 後可直接使用 claude。
 
