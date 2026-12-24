@@ -84,7 +84,7 @@
 | 套件 | 版本 | 責任 |
 | --- | --- | --- |
 | `esbuild` | `0.28.1` | bundle 與 minify browser `app.mjs` |
-| `mermaid` | `11.16.0` | browser 端產生 SVG |
+| `mermaid` | `11.17.2` | browser 端產生 SVG |
 | `unified` | `11.0.5` | Markdown 轉換 pipeline |
 | `remark-parse` | `11.0.0` | 解析 Markdown |
 | `remark-gfm` | `4.0.1` | 支援 GitHub Flavored Markdown |

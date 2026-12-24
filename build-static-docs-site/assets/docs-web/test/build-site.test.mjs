@@ -19,6 +19,7 @@ const fixtureDocuments = new Map([
   ["A+B.md", "# 加號文件\n\n加號檔名內容。\n"],
   ["A B.md", "# 空白文件\n\n空白檔名內容。\n"],
   ["unicode-composed.md", "# Composed Unicode\n\nComposed 內容。\n"],
+  ["replacement-pattern.md", "# 取代樣式 $& 標題\n\n取代樣式檔案內容。\n\n`X $& Y $' Z $$ W`。\n"],
   ["unicode-decomposed.md", "# Decomposed Unicode\n\nDecomposed 內容。\n"],
 ]);
 const composedFileName = "é.md";
@@ -74,6 +75,11 @@ test("將全部文件預先寫入單一靜態 HTML", () => {
   assert.match(html, /<title>示例專案文件<\/title>/);
   assert.doesNotMatch(html, /{{SITE_(?:NAME|TITLE|DESCRIPTION)}}/);
   assert.doesNotMatch(html, /\?doc=/);
+});
+
+test("GivenReplacementPatternInMarkdown_WhenBuildSite_ShouldKeepContentUnchanged", () => {
+  assert.match(html, /<code>X \$(?:&#x26;|&amp;) Y \$(?:'|&#x27;) Z \$\$ W<\/code>/);
+  assert.doesNotMatch(html, /<!-- DOCUMENT_(?:NAVIGATION|CONTENT) -->/);
 });
 
 test("將文件間的 Markdown 連結改為同頁 hash", () => {

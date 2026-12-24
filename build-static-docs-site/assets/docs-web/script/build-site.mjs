@@ -256,13 +256,14 @@ export async function buildSite({
   const documents = await readDocuments(docsDirectory);
   const resolvedSiteMetadata = { ...defaultSiteMetadata, ...siteMetadata };
   const template = await readFile(path.join(sourceDirectory, "index.html"), "utf8");
+  // 取代值一律用函式回傳：字串形式會展開 $&、$' 等樣式，改壞文件中的 shell 或 regex 內容。
   const html = template
-    .replaceAll("{{SITE_NAME}}", escapeHtml(resolvedSiteMetadata.name))
-    .replaceAll("{{SITE_TITLE}}", escapeHtml(resolvedSiteMetadata.title))
-    .replaceAll("{{SITE_DESCRIPTION}}", escapeHtml(resolvedSiteMetadata.description))
-    .replace("{{DOCUMENT_COUNT}}", String(documents.length))
-    .replace("<!-- DOCUMENT_NAVIGATION -->", renderNavigation(documents))
-    .replace("<!-- DOCUMENT_CONTENT -->", renderContent(documents));
+    .replaceAll("{{SITE_NAME}}", () => escapeHtml(resolvedSiteMetadata.name))
+    .replaceAll("{{SITE_TITLE}}", () => escapeHtml(resolvedSiteMetadata.title))
+    .replaceAll("{{SITE_DESCRIPTION}}", () => escapeHtml(resolvedSiteMetadata.description))
+    .replace("{{DOCUMENT_COUNT}}", () => String(documents.length))
+    .replace("<!-- DOCUMENT_NAVIGATION -->", () => renderNavigation(documents))
+    .replace("<!-- DOCUMENT_CONTENT -->", () => renderContent(documents));
 
   await rm(outputDirectory, { recursive: true, force: true });
   await mkdir(outputDirectory, { recursive: true });
