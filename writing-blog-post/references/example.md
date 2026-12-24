@@ -24,13 +24,13 @@ categories: 前端開發
 
 ```mermaid
 flowchart TD
-    A[需要管理狀態] --> B{狀態結構複雜嗎？}
-    B -->|簡單值/陣列| C[使用 useState]
-    B -->|巢狀物件/多欄位| D{狀態更新邏輯複雜嗎？}
-    D -->|簡單更新| C
-    D -->|多種更新模式| E[使用 useReducer]
-    E --> F[定義 reducer 函式]
-    F --> G[透過 dispatch 更新]
+    A["需要管理狀態"] --> B{"狀態結構複雜嗎？"}
+    B -- "簡單值/陣列" --> C["使用 useState"]
+    B -- "巢狀物件/多欄位" --> D{"狀態更新邏輯複雜嗎？"}
+    D -- "簡單更新" --> C
+    D -- "多種更新模式" --> E["使用 useReducer"]
+    E --> F["定義 reducer 函式"]
+    F --> G["透過 dispatch 更新"]
 ```
 
 ## 實作說明
@@ -96,7 +96,7 @@ dispatch({ type: 'INCREMENT' });
 
 不會。useReducer 和 useState 在效能上沒有顯著差異，選擇應基於程式碼的可維護性。
 
-## 總結
+## 選擇建議
 
 | 選擇 | 適用情境 |
 |------|----------|
